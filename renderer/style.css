@@ -1,0 +1,215 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:         #d2e9bd;
+  --card:       #fff6f7;
+  --text:       #3a3a3a;
+  --text-dim:   #8a9a7e;
+  --green:      #78d757;
+  --coral:      #e98569;
+  --ring-track: #dde8d4;
+  --mode-text:  #649766;
+  --shadow:     0 4px 24px rgba(0,0,0,0.06);
+}
+
+body {
+  font-family: -apple-system, 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+/* ---- Titlebar ---- */
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 16px;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+.titlebar-text {
+  font-size: 12px;
+  color: var(--mode-text);
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.titlebar-actions {
+  display: flex;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+.titlebar-btn {
+  width: 28px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mode-text);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.titlebar-btn:hover { background: rgba(0,0,0,0.06); }
+.titlebar-close:hover { background: var(--coral); color: #fff; }
+
+/* ---- Main card ---- */
+.card {
+  flex: 1;
+  margin: 8px 16px 16px;
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 28px 24px;
+  gap: 18px;
+}
+
+/* ---- Mode label ---- */
+.mode-label {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--mode-text);
+  transition: color 0.4s;
+}
+
+/* ---- Timer ring ---- */
+.timer-ring {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  flex-shrink: 0;
+}
+.timer-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring-track {
+  fill: none;
+  stroke: var(--ring-track);
+  stroke-width: 9;
+}
+.ring-elapsed {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.3s linear;
+}
+.ring-remaining {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear;
+}
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 50px;
+  font-weight: 700;
+  font-family: 'Consolas', 'Courier New', monospace;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.1s, filter 0.15s, background 0.2s;
+}
+.btn:active { transform: scale(0.95); }
+.btn-primary {
+  background: var(--coral);
+  color: #fff;
+  min-width: 90px;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary {
+  background: #f0ede8;
+  color: var(--text-dim);
+}
+.btn-secondary:hover { background: #e5e1da; }
+
+/* ---- Session dots ---- */
+.session-dots {
+  display: flex;
+  gap: 10px;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #dde8d4;
+  transition: background 0.3s;
+}
+.dot.active {
+  background: var(--green);
+}
+
+/* ---- Bottom row ---- */
+.bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.toggle input { display: none; }
+.toggle-label::before {
+  content: '';
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: #dde8d4;
+  vertical-align: middle;
+  margin-right: 6px;
+  transition: background 0.2s;
+}
+.toggle input:checked + .toggle-label::before { background: var(--green); }
+.hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  opacity: 0.6;
+}
+
+/* ---- Mode overrides ---- */
+body.work        { --green: #78d757; --coral: #e98569; }
+body.short-break { --green: #78d757; --coral: #e98569; }
+body.long-break  { --green: #78d757; --coral: #e98569; }

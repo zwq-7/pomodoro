@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄时钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="titlebar">
+    <span class="titlebar-text">番茄时钟</span>
+    <div class="titlebar-actions">
+      <button class="titlebar-btn" id="btnMin" title="最小化">&minus;</button>
+      <button class="titlebar-btn titlebar-close" id="btnClose" title="关闭">&times;</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="mode-label" id="modeLabel">专注</div>
+
+    <div class="timer-ring">
+      <svg viewBox="0 0 280 280">
+        <circle class="ring-track" cx="140" cy="140" r="120"/>
+        <circle class="ring-elapsed" cx="140" cy="140" r="120" id="ringElapsed"/>
+        <circle class="ring-remaining" cx="140" cy="140" r="120" id="ringRemaining"/>
+      </svg>
+      <div class="timer-text" id="timerText">25:00</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="btnStart">开始</button>
+      <button class="btn btn-secondary" id="btnReset">重置</button>
+      <button class="btn btn-secondary" id="btnSkip">跳过</button>
+    </div>
+
+    <div class="session-dots" id="sessionDots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="bottom-row">
+      <label class="toggle">
+        <input type="checkbox" id="toggleOnTop">
+        <span class="toggle-label">置顶</span>
+      </label>
+      <span class="hint">空格键 开始/暂停</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
